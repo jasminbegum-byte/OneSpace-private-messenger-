@@ -26,10 +26,13 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Install Android SDK components
         run: |
           yes | sdkmanager --licenses
-          sdkmanager "platforms;android-36" "platforms;android-36-ext1" "build-tools;36.0.0" || true
+          sdkmanager "platforms;android-36" "platforms;android-36-ext1" "build-tools;36.0.0"
 
       - name: Create debug signing key required by this project
         run: |
