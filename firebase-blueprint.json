@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Verified owner administrator record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID of the owner" },
+        "email": { "type": "string", "description": "Verified owner email address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Global OneSpace private space configuration and privacy policy",
+      "type": "object",
+      "properties": {
+        "maxTotalAccounts": { "type": "integer", "description": "Hard cap of 4 total accounts" },
+        "approvedMemberCount": { "type": "integer", "description": "Count of approved non-owner members (0..3)" },
+        "ownerUid": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "screenshotProtection": { "type": "boolean", "description": "Enforce FLAG_SECURE across protected screens" },
+        "hideNotificationPreviews": { "type": "boolean", "description": "Mask message contents in notifications" },
+        "blockCopyPaste": { "type": "boolean", "description": "Disable text selection and clipboard copy in chats" },
+        "defaultLowBandwidth": { "type": "boolean", "description": "Use mobile data optimization defaults" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["maxTotalAccounts", "approvedMemberCount", "ownerUid", "screenshotProtection", "hideNotificationPreviews", "blockCopyPaste", "defaultLowBandwidth", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "OneSpace private user account state, role, avatar, and public key",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "phoneLast4": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["OWNER", "MEMBER"] },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "SUSPENDED", "REMOVED"] },
+        "publicKeyBase64": { "type": "string" },
+        "approvedReaders": { "type": "array" },
+        "sessionEpoch": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "status", "approvedReaders", "sessionEpoch", "online", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document for phone number, email, and push token",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "fcmToken": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phoneNumber", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-on-1 or 4-member space conversation",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "title": { "type": "string" },
+        "groupChat": { "type": "boolean" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadCounts": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantUids", "title", "groupChat", "lastMessagePreview", "lastMessageSenderId", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Encrypted or protected chat message in a private conversation",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "PHOTO", "VIDEO", "CALL_LOG"] },
+        "ciphertext": { "type": "string" },
+        "encryptedKeys": { "type": "object" },
+        "ivBase64": { "type": "string" },
+        "mediaId": { "type": "string" },
+        "mediaThumbBase64": { "type": "string" },
+        "deliveryStatus": { "type": "string", "enum": ["SENT", "DELIVERED", "READ"] },
+        "deliveredTo": { "type": "array" },
+        "readBy": { "type": "array" },
+        "deletedForAll": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "participantUids", "messageType", "ciphertext", "deliveryStatus", "deliveredTo", "readBy", "deletedForAll", "createdAt", "updatedAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Protected photo or video metadata and encrypted/compressed payload",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO"] },
+        "mimeType": { "type": "string" },
+        "storagePath": { "type": "string" },
+        "thumbnailBase64": { "type": "string" },
+        "encryptedDataBase64": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "requiresOwnerApproval": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "participantUids", "mediaType", "mimeType", "thumbnailBase64", "fileSizeBytes", "requiresOwnerApproval", "createdAt", "updatedAt"]
+    },
+    "DownloadRequest": {
+      "title": "DownloadRequest",
+      "description": "Owner permission request for downloading a shared photo",
+      "type": "object",
+      "properties": {
+        "mediaId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "mediaOwnerId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "requesterId": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterAvatarBase64": { "type": "string" },
+        "photoThumbnailBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "CONSUMED"] },
+        "singleUseToken": { "type": "string" },
+        "tokenExpiresAt": { "type": "string", "format": "date-time" },
+        "decidedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mediaId", "conversationId", "mediaOwnerId", "ownerUid", "requesterId", "requesterName", "status", "singleUseToken", "createdAt", "updatedAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC audio or video call signaling document",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED", "REJECTED", "MISSED"] },
+        "offerSdp": { "type": "string" },
+        "answerSdp": { "type": "string" },
+        "lowBandwidthMode": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "participantUids", "callType", "status", "offerSdp", "answerSdp", "lowBandwidthMode", "createdAt", "updatedAt"]
+    },
+    "IceCandidateRecord": {
+      "title": "IceCandidateRecord",
+      "description": "WebRTC ICE candidate exchange record",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "sdpMid": { "type": "string" },
+        "sdpMLineIndex": { "type": "integer" },
+        "sdp": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "participantUids", "sdpMid", "sdpMLineIndex", "sdp", "createdAt"]
+    },
+    "SecurityEvent": {
+      "title": "SecurityEvent",
+      "description": "Immutable security audit log entry visible to the Owner",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "eventType": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "eventType", "targetUid", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Authoritative owner admin registry"
+    },
+    "/system/{configId}": {
+      "schema": { "$ref": "#/entities/SystemConfig" },
+      "description": "Global OneSpace limits and privacy configuration"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User status, role, public key, and display profile"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII document containing phone number and FCM token"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Private conversations between approved OneSpace members"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Encrypted chat messages with read/delivery tracking"
+    },
+    "/media_items/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Protected shared photos and videos"
+    },
+    "/download_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/DownloadRequest" },
+      "description": "Owner photo download permission workflow and single-use tokens"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "WebRTC audio and video call signaling"
+    },
+    "/calls/{callId}/ice_candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateRecord" },
+      "description": "WebRTC ICE candidates for active calls"
+    },
+    "/security_events/{eventId}": {
+      "schema": { "$ref": "#/entities/SecurityEvent" },
+      "description": "Security audit trail for Owner dashboard"
+    }
+  }
+}

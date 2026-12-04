@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">OneSpace</string>
+    <string name="tagline">আপনার ব্যক্তিগত যোগাযোগের স্থান</string>
+    <string name="notification_channel_messages_name">ব্যক্তিগত বার্তা</string>
+    <string name="notification_channel_calls_name">অডিও এবং ভিডিও কল</string>
+    <string name="notification_channel_admin_name">মালিকের অনুমোদন ও নিরাপত্তা</string>
+    <string name="logo_content_description">OneSpace অফিশিয়াল লোগো</string>
+</resources>

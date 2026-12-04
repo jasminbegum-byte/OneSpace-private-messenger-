@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="onespace_navy">#FF172B4D</color>
+    <color name="onespace_navy_deep">#FF011E63</color>
+    <color name="onespace_sky">#FF65C6D7</color>
+    <color name="onespace_white">#FFFFFFFF</color>
+</resources>

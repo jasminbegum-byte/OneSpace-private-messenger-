@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">OneSpace</string>
+    <string name="tagline">Your Private Communication Space.</string>
+    <string name="notification_channel_messages_name">Private Messages</string>
+    <string name="notification_channel_calls_name">Audio and Video Calls</string>
+    <string name="notification_channel_admin_name">Owner Approvals &amp; Security</string>
+    <string name="logo_content_description">OneSpace Official Logo</string>
+</resources>
